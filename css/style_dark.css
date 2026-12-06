@@ -16,14 +16,16 @@
 
   /* 与浅色 main.css 中同名变量一一对应，只换色值
      整体走「冷灰」基调：色相略偏蓝（H≈215°），比纯黑提亮一档，
-     避免大面积纯黑的生硬感，也不至于发闷 */
+     避免大面积纯黑的生硬感，也不至于发闷。
+     亮度阶梯（页面 < 内容块 < 菜单/按钮 < 标签）整体比初版下压约 12 阶：
+     #181b21 → #1e2228 → #282d33 → #2c3137，代码块再深一档到 #121418 */
   --main-color: #8ab4f8;
-  --bg-color: #24282e;
-  --bg-content-color: #2a2e35;
-  --bg-menu: #34393f;
-  --bg-tag-color: #383d44;
-  --bg-code: rgba(230, 240, 250, 0.08);
-  --bg-codeblock: #1c1f24;
+  --bg-color: #181b21;
+  --bg-content-color: #1e2228;
+  --bg-menu: #282d33;
+  --bg-tag-color: #2c3137;
+  --bg-code: rgba(230, 240, 250, 0.07);
+  --bg-codeblock: #121418;
   --body-color: rgba(233, 239, 246, 0.8);
   --title-color: #ecf0f5;
   --border-color: rgba(223, 233, 244, 0.14);
@@ -37,7 +39,7 @@
 
 /* html 也要上底色，否则移动端回弹区会露出系统白色 */
 html[data-user-color-scheme="dark"] {
-  background-color: #24282e;
+  background-color: #181b21;
 }
 
 /* ---------- 顶栏 / 导航 ---------- */
@@ -61,7 +63,7 @@ html[data-user-color-scheme="dark"] {
 /* ---------- 右上角下拉菜单 ---------- */
 /* 弹层统一用比页面亮一档的冷灰，来源是 --bg-menu 的加深版 */
 :root[data-user-color-scheme="dark"] #dropdown-menus {
-  background: #2e343c;
+  background: #22272e;
   border-color: rgba(223, 233, 244, 0.12) !important;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.55);
 }
@@ -221,7 +223,7 @@ html[data-user-color-scheme="dark"] {
   background-color: rgba(255, 255, 255, 0.3);
 }
 :root[data-user-color-scheme="dark"] .toc-menus {
-  background: #2e343c;
+  background: #22272e;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
 }
 :root[data-user-color-scheme="dark"] .toc-menus .toc .toc-link {
@@ -231,18 +233,18 @@ html[data-user-color-scheme="dark"] {
 /* ---------- 悬浮按钮：返回顶部 / 移动端目录 ---------- */
 :root[data-user-color-scheme="dark"] #b2t {
   border: 1px solid rgba(255, 255, 255, 0.14) !important;
-  background: #34393f !important;
+  background: #282d33 !important;
   box-shadow: 0 0.3rem 0.6rem rgba(0, 0, 0, 0.45) !important;
 }
 :root[data-user-color-scheme="dark"] .footer .button {
-  background-color: #34393f !important;
+  background-color: #282d33 !important;
   box-shadow: 0 0.3rem 0.6rem rgba(0, 0, 0, 0.45) !important;
 }
 :root[data-user-color-scheme="dark"] .footer .button:hover {
   box-shadow: 0 0.3rem 0.6rem rgba(0, 0, 0, 0.6) !important;
 }
 :root[data-user-color-scheme="dark"] .btn-toc {
-  background: #34393f !important;
+  background: #282d33 !important;
   border: 1px solid rgba(255, 255, 255, 0.14) !important;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45) !important;
 }
@@ -276,15 +278,15 @@ html[data-user-color-scheme="dark"] {
 
 /* ---------- 滚动条 ---------- */
 :root[data-user-color-scheme="dark"] ::-webkit-scrollbar-thumb {
-  background: #4a5058 !important;
+  background: #3e444c !important;
 }
 :root[data-user-color-scheme="dark"] ::-webkit-scrollbar-thumb:vertical,
 :root[data-user-color-scheme="dark"] ::-webkit-scrollbar-thumb:horizontal {
-  background-color: #4a5058;
+  background-color: #3e444c;
 }
 :root[data-user-color-scheme="dark"] ::-webkit-scrollbar-thumb:vertical:hover,
 :root[data-user-color-scheme="dark"] ::-webkit-scrollbar-thumb:horizontal:hover {
-  background-color: #636b75;
+  background-color: #555c65;
 }
 
 /* ---------- 按钮 ---------------- */
@@ -328,16 +330,16 @@ html[data-user-color-scheme="dark"] {
   color: #ffffff !important;
 }
 :root[data-user-color-scheme="dark"] .wechat-reward-box {
-  background-color: #2a2e35;
+  background-color: #1e2228;
   border: 1px solid rgba(255, 255, 255, 0.16);
 }
 :root[data-user-color-scheme="dark"] .wechat-reward-close {
   color: #e8e8e8 !important;
-  background-color: #2a2e35 !important;
+  background-color: #1e2228 !important;
   border: 1px solid rgba(255, 255, 255, 0.18) !important;
 }
 :root[data-user-color-scheme="dark"] .wechat-reward-close:hover {
-  background-color: #3a4049 !important;
+  background-color: #2f343b !important;
   color: #ffffff !important;
 }
 
@@ -373,8 +375,8 @@ html[data-user-color-scheme="dark"] {
   color: rgba(255, 255, 255, 0.6);
 }
 :root[data-user-color-scheme="dark"] .links .links-list .links-content .links-card .links-left .avatar {
-  border: 2px solid #3a4049;
-  background: #3a4049;
+  border: 2px solid #2f343b;
+  background: #2f343b;
 }
 :root[data-user-color-scheme="dark"] .links .links-list .links-content .links-card .links-left .avatar-placeholder {
   background: rgba(255, 255, 255, 0.12);
@@ -411,7 +413,7 @@ html[data-user-color-scheme="dark"] {
   box-shadow: 0 0.3rem 0.6rem rgba(0, 0, 0, 0.55);
 }
 :root[data-user-color-scheme="dark"] .cover_cover {
-  background-color: rgba(36, 40, 46, 0.44);
+  background-color: rgba(24, 27, 33, 0.44);
 }
 
 /* ---------- Waline 评论区（变量与少量写死的白色） ---------- */
@@ -420,11 +422,11 @@ html[data-user-color-scheme="dark"] {
   --waline-light-grey: #8c8c8c;
   --waline-dark-grey: #b5b5b5;
   --waline-color: rgba(255, 255, 255, 0.8);
-  --waline-bg-color: #2a2e35;
-  --waline-bg-color-light: #24282e;
-  --waline-bg-color-hover: #3a4049;
+  --waline-bg-color: #1e2228;
+  --waline-bg-color-light: #181b21;
+  --waline-bg-color-hover: #2f343b;
   --waline-border-color: rgba(255, 255, 255, 0.16);
-  --waline-disable-bg-color: #383d44;
+  --waline-disable-bg-color: #2c3137;
   --waline-disable-color: rgba(255, 255, 255, 0.4);
   --waline-bq-color: rgba(255, 255, 255, 0.1);
   --waline-info-bg-color: rgba(255, 255, 255, 0.07);
@@ -454,14 +456,14 @@ html[data-user-color-scheme="dark"] {
   color: #ededed !important;
 }
 :root[data-user-color-scheme="dark"] .wl-card .wl-content.expand::after {
-  background: rgba(36, 40, 46, 0.92);
+  background: rgba(24, 27, 33, 0.92);
   color: #9a9a9a;
 }
 :root[data-user-color-scheme="dark"] .wl-card .wl-content.expand::before {
-  background: linear-gradient(180deg, #1c1f24, rgba(36, 40, 46, 0.92));
+  background: linear-gradient(180deg, #121418, rgba(24, 27, 33, 0.92));
 }
 :root[data-user-color-scheme="dark"] .wl-gif-popup img {
-  border-color: #2a2e35;
+  border-color: #1e2228;
 }
 
 /* ---------- 其他零散硬编码 ---------- */
