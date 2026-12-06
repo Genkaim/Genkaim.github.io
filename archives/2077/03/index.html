@@ -81,6 +81,8 @@
     <!-- custom head -->
 
     
+        <script>(function(){try{var p=localStorage.getItem('color-scheme-pref')||'auto';var d=(p==='dark')||(p==='auto'&&window.matchMedia('(prefers-color-scheme: dark)').matches);var r=document.documentElement;r.setAttribute('data-user-color-scheme',d?'dark':'light');r.style.colorScheme=d?'dark':'light';}catch(e){}})();</script> 
+    
         <link rel="stylesheet" type="text/css" href="/css/style_light.css">  
     
         <link rel="stylesheet" type="text/css" href="/css/loader.css">  
@@ -97,13 +99,21 @@
     
         <script src="/js/pjax.min.js"></script> 
     
+        <link rel="stylesheet" type="text/css" href="/css/style_dark.css"> 
+    
+        <link rel="stylesheet" type="text/css" href="/css/theme-toggle.css"> 
+    
+        <link rel="stylesheet" id="hl-dark-theme" href="/css/highlight/highlight.dark.css" media="none"> 
+    
+        <script defer src="/js/theme-toggle.js"></script> 
+    
 
         
 
 <!-- hexo injector head_end start -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.12.0/dist/katex.min.css">
+<link rel="stylesheet" href="/katex/katex.min.css">
 
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/hexo-math@4.0.0/dist/style.css">
+<link rel="stylesheet" href="/css/hexo-math.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Zfour/Butterfly-card-history/baiduhistory/css/main.css"><!-- hexo injector head_end end --><meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="Genkaim的博客" type="application/atom+xml">
 </head>
 
@@ -399,6 +409,21 @@
     </div>
 
     <div class="dropdown-backdrop" id="dropdown-backdrop"></div>
+
+    <!-- 右下角配色切换：单个按钮，点按循环 浅色 → 深色 → 自动（放在 #app 外，PJAX 不重建） -->
+    <button type="button" class="theme-toggle" id="theme-toggle" data-icon="auto" aria-label="切换配色模式" title="自动（跟随系统）">
+      <svg class="theme-toggle__icon theme-toggle__icon--light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4.2"></circle>
+        <path d="M12 2.4v2.2M12 19.4v2.2M4.2 12H2M22 12h-2.2M5.5 5.5 4 4M20 20l-1.5-1.5M18.5 5.5 20 4M4 20l1.5-1.5"></path>
+      </svg>
+      <svg class="theme-toggle__icon theme-toggle__icon--dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+      </svg>
+      <svg class="theme-toggle__icon theme-toggle__icon--auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <circle cx="12" cy="12" r="9"></circle>
+        <path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"></path>
+      </svg>
+    </button>
 
     <!--
 <div id="global-music-player" class="music-player-container">

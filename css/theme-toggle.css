@@ -1,0 +1,127 @@
+/* ============================================================
+   配色切换按钮（右下角，单按钮点按循环：浅色 → 深色 → 自动）
+   ------------------------------------------------------------
+   1. 按钮放在 #app 之外，PJAX 换页时不会被替换。
+   2. 外观与「返回顶部 / 目录」按钮保持一致（3rem、20px 圆角）。
+   3. 移动端与目录按钮并排，互不遮挡。
+   ============================================================ */
+
+.theme-toggle {
+  --toggle-bg: #f4f4f4;
+  --toggle-border: rgba(0, 0, 0, 0.116);
+  --toggle-color: rgba(0, 0, 0, 0.55);
+
+  position: fixed;
+  right: 1.2rem;
+  bottom: 1.2rem;
+  z-index: 1002;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  padding: 0 !important;
+  margin: 0;
+
+  border: 1px solid var(--toggle-border);
+  border-radius: 20px;
+  background: var(--toggle-bg);
+  color: var(--toggle-color);
+  box-shadow: 0 0.3rem 0.6rem rgba(48, 55, 66, 0.15);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+
+  transition: background-color 0.35s ease, border-color 0.35s ease,
+    color 0.35s ease, box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.theme-toggle:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0.3rem 0.6rem rgba(48, 55, 66, 0.22);
+}
+
+.theme-toggle:active {
+  transform: scale(0.94);
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--toggle-color);
+  outline-offset: 2px;
+}
+
+.theme-toggle__icon {
+  display: none;
+  width: 20px;
+  height: 20px;
+}
+
+/* 只显示当前模式对应的图标 */
+.theme-toggle[data-icon="light"] .theme-toggle__icon--light,
+.theme-toggle[data-icon="dark"] .theme-toggle__icon--dark,
+.theme-toggle[data-icon="auto"] .theme-toggle__icon--auto {
+  display: block;
+}
+
+/* 深色下的按钮外观 */
+:root[data-user-color-scheme="dark"] .theme-toggle {
+  --toggle-bg: #34393f;
+  --toggle-border: rgba(223, 233, 244, 0.14);
+  --toggle-color: rgba(233, 239, 246, 0.72);
+  box-shadow: 0 0.3rem 0.6rem rgba(0, 0, 0, 0.45);
+}
+
+:root[data-user-color-scheme="dark"] .theme-toggle:hover {
+  box-shadow: 0 0.3rem 0.6rem rgba(0, 0, 0, 0.6);
+}
+
+/* 移动端：三个悬浮按钮排成一列，返回顶部在最上面
+   （自上而下：返回顶部 9.2rem → 切换 5.5rem → 目录 1.8rem，间距 0.7rem） */
+@media screen and (max-width: 764px) {
+  .footer #b2t {
+    bottom: 9.2rem !important;
+  }
+  .theme-toggle {
+    right: 1.2rem;
+    bottom: 5.5rem;
+  }
+}
+
+/* ============================================================
+   悬浮按钮组统一：阴影 / hover / 按下
+   ------------------------------------------------------------
+   切换 · 返回顶部 · 目录 三个按钮的阴影全部按切换按钮的规格来：
+     常态 0 0.3rem 0.6rem rgba(48,55,66,.15)
+     悬停 0 0.3rem 0.6rem rgba(48,55,66,.22) + 上浮 2px
+     按下 scale(0.94)
+   浅色里 .btn-toc 自带 0 4px 16px / .8%、.footer .button 自带 .1，
+   深色里又各写了一份，这里统一用 !important 抹平（本文件在这些之后加载）。
+   ============================================================ */
+#b2t,
+.btn-toc {
+  box-shadow: 0 0.3rem 0.6rem rgba(48, 55, 66, 0.15) !important;
+  transition: background-color 0.35s ease, border-color 0.35s ease,
+    color 0.35s ease, box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+#b2t:hover,
+.btn-toc:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0.3rem 0.6rem rgba(48, 55, 66, 0.22) !important;
+}
+
+#b2t:active,
+.btn-toc:active {
+  transform: scale(0.94);
+}
+
+/* 深色下阴影同步加浓，和切换按钮一致 */
+:root[data-user-color-scheme="dark"] #b2t,
+:root[data-user-color-scheme="dark"] .btn-toc {
+  box-shadow: 0 0.3rem 0.6rem rgba(0, 0, 0, 0.45) !important;
+}
+
+:root[data-user-color-scheme="dark"] #b2t:hover,
+:root[data-user-color-scheme="dark"] .btn-toc:hover {
+  box-shadow: 0 0.3rem 0.6rem rgba(0, 0, 0, 0.6) !important;
+}
