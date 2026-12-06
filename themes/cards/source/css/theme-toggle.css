@@ -65,7 +65,7 @@
 
 /* 深色下的按钮外观 */
 :root[data-user-color-scheme="dark"] .theme-toggle {
-  --toggle-bg: #34393f;
+  --toggle-bg: #282d33;
   --toggle-border: rgba(223, 233, 244, 0.14);
   --toggle-color: rgba(233, 239, 246, 0.72);
   box-shadow: 0 0.3rem 0.6rem rgba(0, 0, 0, 0.45);
