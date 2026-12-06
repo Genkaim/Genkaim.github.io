@@ -247,3 +247,15 @@ search:
   field: post
   content: true
 
+# 数学公式（hexo-math）
+## 默认会从 jsdelivr 拉 katex.min.css，本机/部分网络下该域名不可达，
+## 样式缺失会让公式退化成裸 span：分式横线拉满整行、根号横线溢出页面。
+## 因此改为本地托管：文件在 source/katex/（由 node_modules/katex/dist 拷入）。
+math:
+  katex:
+    css: "/katex/katex.min.css"
+    options:
+      throwOnError: false
+  mathjax:
+    css: "/css/hexo-math.css"
+

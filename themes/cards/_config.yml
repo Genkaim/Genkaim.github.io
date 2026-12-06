@@ -33,6 +33,7 @@ head:
 
   # 自定义 head
   custom_head: 
+    - "<script>(function(){try{var p=localStorage.getItem('color-scheme-pref')||'auto';var d=(p==='dark')||(p==='auto'&&window.matchMedia('(prefers-color-scheme: dark)').matches);var r=document.documentElement;r.setAttribute('data-user-color-scheme',d?'dark':'light');r.style.colorScheme=d?'dark':'light';}catch(e){}})();</script>"
     - '<link rel="stylesheet" type="text/css" href="/css/style_light.css"> '
     - '<link rel="stylesheet" type="text/css" href="/css/loader.css"> '
     - '<script src="/js/script.js"></script>'
@@ -41,6 +42,11 @@ head:
     - '<link rel="stylesheet" href="/css/waline.css"/>'
     - '<link href="/css/material_icon.css" rel="stylesheet">'
     - '<script src="/js/pjax.min.js"></script>'
+    # 深色模式：必须在 style_light.css 之后加载，覆盖其中的 !important 强制声明
+    - '<link rel="stylesheet" type="text/css" href="/css/style_dark.css">'
+    - '<link rel="stylesheet" type="text/css" href="/css/theme-toggle.css">'
+    - '<link rel="stylesheet" id="hl-dark-theme" href="/css/highlight/highlight.dark.css" media="none">'
+    - '<script defer src="/js/theme-toggle.js"></script>'
 
 # ---------------------------------------------------------------
 # 导航栏/封面配置
@@ -535,9 +541,12 @@ vendors:
   # KaTeX
   # https://katex.org/
   # Version 0.12.0
+  # 改为本地托管（themes/cards/source/katex/ 由 node_modules/katex/dist 拷贝而来）：
+  # jsdelivr 在本机网络下不可达，走 CDN 会导致 katex.css 加载失败，
+  # 公式退化成裸 span —— 分式横线拉满整页、根号横线溢出容器。
   katex: 
-    css: 
-    js: 
+    css: /katex/katex.min.css
+    js: /katex/katex.min.js
 
   # Mermiad Disgrams
   # https://mermaid-js.github.io/
