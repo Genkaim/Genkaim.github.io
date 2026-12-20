@@ -497,3 +497,15 @@ html[data-user-color-scheme="dark"] {
 :root[data-user-color-scheme="dark"] .main {
   transition: color 0.35s ease, background-color 0.35s ease;
 }
+
+/* ---------- 文章底部许可协议（MITNC-1.0） ---------- */
+/* 无边框、无圆角、无底色；整块为外链，文字与图标同色，悬停/聚焦整块变色 */
+:root[data-user-color-scheme="dark"] .post__license .post-license-notice {
+  color: rgba(233, 239, 246, 0.74) !important;
+}
+:root[data-user-color-scheme="dark"] .post__license a.post-license-notice:hover,
+:root[data-user-color-scheme="dark"] .post__license a.post-license-notice:focus-visible {
+  color: #b9e6d6 !important;
+  opacity: 1 !important;
+  text-decoration: none !important;
+}
