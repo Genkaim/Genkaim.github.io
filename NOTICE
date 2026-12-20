@@ -1,0 +1,19 @@
+License scope
+=============
+
+The MIT + NO CLAUDE License (MITNC-1.0) in the root LICENSE applies, to the
+extent permitted by law, to the original work in this repository for which
+the author holds copyright, including original project code, configuration,
+and blog content that does not contain third-party material.
+
+Third-party components keep their own upstream licenses and notices. In
+particular:
+
+- themes/cards/ is a third-party theme under GNU GPL v3.0 (see
+  themes/cards/LICENSE); local modifications to that theme remain subject to
+  its license.
+- themes/butterfly/ is under Apache License 2.0 (see themes/butterfly/LICENSE).
+- Articles or assets that quote or include third-party material remain subject
+  to the terms attached to that material.
+
+node_modules/ and generated build output are not part of the licensed source.
